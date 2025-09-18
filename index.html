@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 50th Birthday Mama!</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff8dc, #ffd700);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, #ffcc00 3px, transparent 3px),
+        radial-gradient(circle, #ff66cc 3px, transparent 3px),
+        radial-gradient(circle, #66ccff 3px, transparent 3px),
+        radial-gradient(circle, #ff9966 3px, transparent 3px);
+      background-size: 40px 40px;
+      animation: confettiMove 8s linear infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    @keyframes confettiMove {
+      0% { background-position: 0 0,20px 40px,40px 80px,60px 20px; }
+      100% { background-position: 0 400px,20px 440px,40px 480px,60px 420px; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 35px;
+      height: 50px;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: rise 10s linear infinite;
+      z-index: 0;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0); opacity: 0.8; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      max-width: 1200px;
+      width: 100%;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .message {
+      position: relative;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #000;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 1.3rem;
+      max-width: 300px;
+      width: 100%;
+      cursor: pointer;
+      text-align: center;
+      transition: transform .3s;
+    }
+    .message:hover { transform: scale(1.05); }
+
+    .click-indicator {
+      width: 70px;
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 1.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes bounce {
+      0%,100%{transform:translateX(-50%) translateY(0);}
+      50%{transform:translateX(-50%) translateY(-10px);}
+    }
+
+    .carousel {
+      position: relative;
+      width: 90vw;
+      max-width: 350px;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      background: #000;
+      margin: 0 auto;          /* ADDED: center horizontally */
+    }
+
+    .slides {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.8s ease;
+      align-items: center;     /* ADDED: center images inside */
+    }
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .prev, .next {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.6);
+      color: #ffd700;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      border-radius: 50%;
+      z-index: 2;
+    }
+    .prev { top: 10px; }
+    .next { bottom: 10px; }
+
+    @media (max-width:768px){
+      body { padding: 15px; }
+      .container {
+        flex-direction: column;
+        gap: 18px;
+        align-items: center;    /* ADDED */
+      }
+      .message {
+        max-width: 100%;
+        font-size: 1.1rem;
+      }
+      .click-indicator {
+        top: -45px;
+        width: 55px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="confetti"></div>
+
+<script>
+  const colors = ["#FFD700","#FF69B4","#FFA500","#00CED1","#ADFF2F"];
+  window.onload = () => {
+    for(let i=0;i<15;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random()*100+'vw';
+      b.style.background = `radial-gradient(circle at 30% 30%, #fff 15%, ${colors[i%colors.length]})`;
+      b.style.animationDuration = (8 + Math.random()*5) + 's';
+      document.body.appendChild(b);
+    }
+  };
+</script>
+
+<div class="container">
+  <div class="message" onclick="toggleSong()">
+    <img src="download-removebg-preview.png" class="click-indicator" alt="Click to play music">
+    🎉 <strong>Happy 50th Birthday, Mama!</strong><br>
+    Wishing you a day filled with golden joy, love, and laughter. 💛
+  </div>
+
+  <div class="carousel">
+    <div class="slides">
+      <img src="1.jpg" alt="Birthday 1">
+      <img src="2.jpg" alt="Birthday 2">
+      <img src="3.jpg" alt="Birthday 3">
+      <img src="4.jpg" alt="Birthday 4">
+      <img src="5.jpg" alt="Birthday 5">
+    </div>
+    <button class="prev" onclick="changeSlide(-1)">▲</button>
+    <button class="next" onclick="changeSlide(1)">▼</button>
+  </div>
+
+  <div class="message" onclick="toggleSong()">
+    <img src="download-removebg-preview.png" class="click-indicator" alt="Click to play music">
+    💖 Mama, 50 looks amazing on you! May this milestone year overflow with blessings and unforgettable memories.
+  </div>
+</div>
+
+<audio id="birthdaySong" src="Download.mp4"></audio>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelector('.slides');
+  const totalSlides = document.querySelectorAll('.slides img').length;
+  const audio = document.getElementById('birthdaySong');
+  let isPlaying = false;
+
+  function updateSlide(){
+    const slideHeight = document.querySelector('.carousel').offsetHeight;
+    slides.style.transform = `translateY(-${currentSlide * slideHeight}px)`;
+  }
+  function changeSlide(dir){
+    currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+    updateSlide();
+  }
+  setInterval(()=>changeSlide(1),3000);
+
+  function toggleSong(){
+    if(isPlaying){ audio.pause(); audio.currentTime=0; }
+    else { audio.currentTime=0; audio.play(); }
+    isPlaying = !isPlaying;
+  }
+  window.addEventListener('resize', updateSlide);
+</script>
+
+</body>
+</html>
